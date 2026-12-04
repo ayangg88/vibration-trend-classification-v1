@@ -24,20 +24,24 @@ log10 amplitude space, where multiplicative changes are shifts:
    data-sufficiency rules.
 3. **Insufficiency rules.** Fewer than 15 active readings, or an active
    span under 14 days, means `insufficient_data`.
-4. **Level curve.** Median log amplitude in sliding +/-10 day windows;
-   the baseline is the low percentile of that curve, refined once from
-   the 7 days just before the first candidate departure, so it tracks
-   the local pre-onset level while the baseline itself wanders.
+4. **Level curve.** Median log amplitude in sliding +/-14 day windows
+   (two full weekly cycles, so cycles average out); the baseline is the
+   low percentile of that curve, refined in two stages from the stretch
+   just before the first candidate departure (curve values, then the
+   median of the readings in the 7 days before it), so it tracks the
+   local pre-onset level while the baseline itself wanders.
 5. **Departure and shape.** The first persistent upward departure gives
    the onset (bracketed by the last normal and first confirmed elevated
-   reading). Recovery toward baseline is `spike_recovery`, a level that
-   keeps rising to the end is `sustained_rise`, a level that flattens
-   into a new plateau is `step_stable`. A tail-only departure with 2-5
-   elevated readings inside 7 days is `insufficient_data` (rule C);
-   restart transients and returns to an earlier high regime are ignored.
+   reading, with a level-curve crossing and a trend back-extrapolation
+   for gradual rises). Recovery toward baseline is `spike_recovery`, a
+   level that keeps rising to the end is `sustained_rise`, a level that
+   flattens into a new plateau is `step_stable`. A tail-only departure
+   with 2-5 elevated readings inside 7 days is `insufficient_data`
+   (rule C); restart transients, recurring operating levels, cycle
+   wander, and returns to an earlier high regime are ignored.
 
 Local grade on the 8 public examples: 8/8 pass (checked with the kit's
-own checker; onsets within 0.8 days of the references).
+own checker; onsets within 2 days of the references).
 
 ## Referral
 
